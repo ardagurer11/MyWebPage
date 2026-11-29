@@ -44,14 +44,15 @@ const Header = ({ showBlur = true }) => {
     return (
         <div className='flex justify-center'>
             {/* Blurs and tints content scrolling under the header: full strength down to the bar's bottom edge
-                (56px on phones, 72px from md), then fading out over the next 56px.
+                (68px on phones, 72px from md), then fading out to 128px.
                 Sits under the header, menu and lightbox (z-50) and ignores clicks. */}
             {showBlur && (
                 <div
                     aria-hidden='true'
-                    className='pointer-events-none fixed inset-x-0 top-0 h-28 md:h-32 z-40 backdrop-blur-md bg-gradient-to-b from-soft-beige/80 via-soft-beige/40 to-transparent [mask-image:linear-gradient(to_bottom,black_56px,transparent)] md:[mask-image:linear-gradient(to_bottom,black_72px,transparent)]'
+                    className='pointer-events-none fixed inset-x-0 top-0 h-32 z-40 backdrop-blur-md bg-gradient-to-b from-soft-beige/80 via-soft-beige/40 to-transparent [mask-image:linear-gradient(to_bottom,black_68px,transparent)] md:[mask-image:linear-gradient(to_bottom,black_72px,transparent)]'
                 />
             )}
+            {/* The bar is 52px tall on phones, set by the menu button; from md the links set its height (56px) */}
             <div className='flex flex-row bg-dark-moss fixed items-center justify-between w-[calc(100%-2rem)] my-4 rounded-full shadow-lg z-50'>
                 <div className='flex flex-row items-center'>
                     <div className=''>

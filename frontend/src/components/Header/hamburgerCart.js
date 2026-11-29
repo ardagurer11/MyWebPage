@@ -6,7 +6,8 @@ const HamburgerCart = ({ ToggleSideBar, isOpen }) => {
 
     return (
         <button
-            className={`flex flex-col h-10 w-16 justify-center items-center group hover:bg-lighter-dark-moss rounded-full transition ease transform duration-500 ${isOpen ? "bg-lighter-dark-moss" : ""}`}
+            // 52px tall on phones: it sets the bar's height there, so the open/hover highlight fills the bar
+            className={`flex flex-col h-[52px] md:h-10 w-16 justify-center items-center group hover:bg-lighter-dark-moss rounded-full transition ease transform duration-500 ${isOpen ? "bg-lighter-dark-moss" : ""}`}
             aria-label="Menu"
             aria-expanded={isOpen}
             onClick={() => ToggleSideBar(!isOpen)}
