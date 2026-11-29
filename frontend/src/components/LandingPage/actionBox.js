@@ -1,30 +1,35 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
-const ActionBox = ({ name, description, action, refName }) => {
+// The text column is clamped so it is never taller than the square image; the card's height is then set
+// by the image and the padding around the image is the same on every side.
+const ActionBox = ({ name, description, action, refName, image = '/retro-2.png' }) => {
     return (
-        <div className=" py-4 px-4 rounded-[28px] bg-darker-soft-beige shadow-lg hover:scale-105 transition ease-in-out duration-300 my-3">
+        <div className="w-full max-w-xl p-4 rounded-[28px] bg-darker-soft-beige shadow-lg hover:scale-105 transition ease-in-out duration-300 my-3">
             <div className='flex flex-row'>
-                <div className='w-[150px] h-[150px] bg-soft-beige mr-4 rounded-[18px]'>
+                <div className='shrink-0 w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] bg-soft-beige mr-4 rounded-[18px] overflow-hidden'>
                     <Image
-                        src={'./retro-2.png'}
+                        src={image}
                         width={150}
                         height={150}
-                        alt="retro"
-                        style={{ objectFit: 'cover' }} 
-                        
+                        alt={name}
+                        className='w-full h-full'
+                        style={{ objectFit: 'cover' }}
                     />
                 </div>
-                <div className='flex flex-col items-start justify-center max-w-[12rem] sm:max-w-[12rem] md:max-w-[20rem] pr-[4rem]'>
-                    <div className="text-xl font-bold mb-3 text-soft-beige">
-                        {name}
+                <div className='flex flex-col items-start justify-between flex-1 min-w-0 pr-2'>
+                    <div className='w-full'>
+                        <div className="text-lg leading-tight line-clamp-2 sm:text-xl sm:leading-7 sm:line-clamp-1 font-bold mb-1 sm:mb-2 text-soft-beige" title={name}>
+                            {name}
+                        </div>
+                        <div className="line-clamp-2 sm:line-clamp-3 text-sm text-soft-beige">
+                            {description}
+                        </div>
                     </div>
-                    <div className="line-clamp-3 text-sm text-soft-beige mb-[1rem] ">
-                        {description}
-                    </div>
-                    <a className="text-vibrant-teal py-1 font-medium hover:opacity-50 px-4 py-1 rounded-full bg-soft-beige" href={refName}>
+                    <Link className="text-vibrant-teal py-1 font-medium hover:opacity-50 px-4 rounded-full bg-soft-beige" href={refName}>
                         {action}
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>

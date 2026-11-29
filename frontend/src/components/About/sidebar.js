@@ -2,7 +2,7 @@ import React from 'react';
 
 const Sidebar = ({ children }) => {
     return (
-        <div className='flex flex-col md:items-start justify-center items-center h-full min-w-[17rem] ml-[2rem]'>
+        <div className='flex flex-col items-start justify-center h-full xl:w-[18rem] xl:shrink-0 xl:ml-[2rem]'>
             {children}
         </div>
     );

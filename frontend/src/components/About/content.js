@@ -2,7 +2,7 @@ import React from 'react';
 
 const Content = ({ children }) => {
     return (
-        <div className='md:ml-[4rem] flex flex-col justify-center text-justify'>
+        <div className='flex flex-col justify-center text-left lg:text-justify'>
             {children}
         </div>
     );

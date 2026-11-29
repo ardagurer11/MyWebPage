@@ -1,5 +1,5 @@
-"use client"
-
+// Server component: rendered at build time (static export) so it can load the latest projects from GitHub.
+// Interactive pieces (Header, IntroBox) mark themselves "use client".
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Carousel from "@/components/LandingPage/carousel";
@@ -9,23 +9,44 @@ import QuoteBox from "@/components/LandingPage/quoteBox";
 import ThreeGrid from "@/components/LandingPage/threeGrid";
 import TwoGrid from "@/components/LandingPage/twoGrid";
 import Image from "next/image";
+import Link from "next/link";
+import { getGithubProjects } from "@/lib/github";
 
+async function getLatestProjects() {
+  try {
+    return await getGithubProjects({ limit: 2 });
+  } catch (error) {
+    // Fail the production build loudly; in development, show the page without the projects
+    if (process.env.NODE_ENV === 'production') throw error;
+    console.error(error);
+    return [];
+  }
+}
 
-
-export default function Home() {
+export default async function Home() {
+  const latestProjects = await getLatestProjects();
 
   const descriptionParts = [
-    "I graduated from ",
-    { text: "Saint Joseph High School", link: "https://sj.k12.tr" },
-    " and later earned my Computer Science degree from ",
+    "I'm an AI engineer and researcher based in London, building AI systems that people actually use. I hold an MSc in Artificial Intelligence with Distinction from ",
+    { text: "Queen Mary University of London", link: "https://www.qmul.ac.uk" },
+    " and a BSc in Computer Science (Machine Intelligence) from ",
     { text: "Purdue University", link: "https://www.purdue.edu" },
-    ". My work involves building mobile applications, websites, artificial intelligence models, and managing database systems. Currently, I'm a data scientist at ",
+    ". For over two years at ",
     { text: "Ford Otosan", link: "https://www.fordotosan.com.tr" },
-    ", where I apply my skills to analyze and interpret complex data sets. Beyond my professional life, I have a strong passion for adventure and curiosity, constantly seeking new experiences and knowledge."
+    ", I designed, built and owned AI and data products that teams across the company relied on, including an LLM assistant that cut vehicle diagnosis time by a third and saved $350K. I work across the full stack, from data pipelines and model training to back-end services and user-facing interfaces."
   ];
 
   return (
     <main className="flex min-h-screen flex-col bg-soft-beige">
+      <div className="absolute top-0 left-0 w-full h-full opacity-15 z-0">
+        <Image
+          src={'./bg.png'}
+          alt=""
+          quality={100}
+          fill // Changed to fill for covering the entire area
+
+        />
+      </div>
       <Header />
       <div className="m-[3rem]" />
       <TwoGrid>
@@ -39,60 +60,72 @@ export default function Home() {
           ]}
           descriptionParts={descriptionParts}
         />
-        <div className="flex flex-col items-center justify-center mx-[4rem] my-[4rem]">
+        <div className="flex flex-col items-center justify-center mx-6 sm:mx-[4rem] my-[4rem]">
           <Image
             src={'./retro-1.png'}
             width={512}
             height={512}
             alt="retro"
+          className="max-w-full h-auto"
           />
         </div>
       </TwoGrid>
 
-      <div className="flex flex-col items-center justify-center">
+      <div className="flex flex-col items-center justify-center z-10">
         <Image
           src={'./separator-1.png'}
           width={650}
           height={50}
           alt="retro"
+          className="max-w-full h-auto"
         />
       </div>
 
       <div className="my-[3rem]"></div>
-      <TwoGrid>
-        <div className="flex flex-col items-center justify-center mx-[4rem] my-[4rem]">
-          <Image
-            src={'./retro-4.png'}
-            width={500}
-            height={500}
-            alt="retro"
-          />
-        </div>
-        <div className="flex flex-col items-center justify-center mx-[4rem] my-[4rem]">
-          <div className="text-4xl mb-6 font-bold ">
-            Latest Applications
+      {/* Side by side from xl; stacked below that, where two columns would squeeze the project cards */}
+      <div className="flex flex-col xl:flex-row z-10">
+        {/* Shows left of Latest Projects on wide screens and above it on smaller ones;
+            if this div is left empty it is hidden and Latest Projects is centered. */}
+        <div className="flex-1 empty:hidden flex flex-col justify-center mx-6 sm:mx-[4rem] my-[4rem]">
+          <div className="text-4xl mb-2 font-bold">
+            Research
           </div>
-          <ActionBox
-            name={'GardGPT'}
-            description={'In the heart of an ancient forest, where whispers of the past weave through the towering trees, a small, shimmering brook carves its way through the dense underbrush, its crystal-clear waters dancing under the dappled sunlight.'}
-            action={'Try It Out'}
-            refName={'/Projects/GardGPT'}
-          />
-          <ActionBox
-            name={'Gard-E'}
-            description={'In the heart of an ancient forest, where whispers of the past weave through the towering trees, a small, shimmering brook carves its way through the dense underbrush, its crystal-clear waters dancing under the dappled sunlight.'}
-            action={'Try It Out'}
-            refName={'/Projects/GardE'}
-          />
+          {/* Topic-level text for now; the detailed version is in private/research-full-version.md (git-ignored). */}
+          <div className="text-lg font-semibold text-lighter-dark-moss mb-6">
+            MSc research · Queen Mary University of London
+          </div>
+          <div className="font-medium text-lg leading-loose text-lighter-dark-moss tracking-wider max-w-[41rem]">
+            My research focuses on real-time, identity-preserving portrait video generation from a single photo,
+            combining 3D face models with video diffusion.
+          </div>
+          <Link className="mt-6 font-semibold text-vibrant-teal hover:underline" href="/About#research">
+            {"More about my research >"}
+          </Link>
         </div>
-      </TwoGrid>
-      
+        <div className="flex-1 flex flex-col items-center justify-center mx-6 sm:mx-[4rem] my-[4rem]">
+          <div className="text-4xl mb-6 font-bold ">
+            Latest Projects
+          </div>
+          {latestProjects.map((project) => (
+            <ActionBox
+              key={project.name}
+              name={project.title}
+              description={project.description}
+              image={project.image}
+              action={'Learn More'}
+              refName={`/Projects/${project.name}`}
+            />
+          ))}
+        </div>
+      </div>
+
       <div className="flex flex-col items-center justify-center my-12">
         <Image
           src={'./separator-2.png'}
           width={500}
           height={50}
           alt="retro"
+          className="max-w-full h-auto"
         />
       </div>
 

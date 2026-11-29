@@ -1,104 +1,127 @@
-import React from 'react';
+"use client"
+
+import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import Image from 'next/image';
 import '../../app/globals.css'
 import Footer from '@/components/Footer';
-
-const gallery = [
-    {
-        name: 'dediedied',
-        url: './bg.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded frkf rkfrfr ilvtkvt',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './retro-5.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './ardagurer.jpeg',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './arda_pokemon.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './retro-2.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './retro-1.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './ardagurer.jpeg',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './retro-6.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-    {
-        name: 'dediedied',
-        url: './retro-4.png',
-        description: 'eujfiuhf feiufiefieuf ei eiufheue edded rfrfr gt g wewrrrwrw gtgtg erferfe tgtgtg',
-        createdBy: 'Dalle 3',
-        prompt: 'deideiudhe deded euhdieud eud ekudheud eudhe uehduhed'
-    },
-]
+import Lightbox from '@/components/AI_Gallery/lightBox';
+import { getGalleryImages, isSupabaseConfigured } from '@/lib/supabase';
 
 const AI_Gallery = () => {
+    const [gallery, setGallery] = useState([]);
+    const [status, setStatus] = useState('loading'); // loading | ready | error
+    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+    // Load from Supabase in the browser, so new uploads appear without rebuilding the site
+    useEffect(() => {
+        getGalleryImages()
+            .then((images) => {
+                setGallery(images);
+                setStatus('ready');
+            })
+            .catch((error) => {
+                console.error(error);
+                setStatus('error');
+            });
+    }, []);
+
+    const openLightbox = (index) => {
+        setIsLightboxOpen(true);
+        setCurrentImageIndex(index);
+    };
+
+    const closeLightbox = () => {
+        setIsLightboxOpen(false);
+    };
+
     return (
         <main className="flex min-h-screen flex-col bg-soft-beige">
+            <div className="absolute top-0 left-0 w-full h-full opacity-15">
+                <Image
+                    src={'./bg.png'}
+                    alt=""
+                    quality={100}
+                    fill // Changed to fill for covering the entire area
+
+                />
+            </div>
             <Header />
-            <div className='flex mx-[8rem] my-[8rem]'>
-                <div className='flex flex-col'>
+            <div className='flex mx-6 md:mx-[4rem] xl:mx-[8rem] my-[8rem]'>
+                {isLightboxOpen && (
+                    <Lightbox
+                        images={gallery}
+                        initialIndex={currentImageIndex}
+                        onClose={closeLightbox}
+                        isOpen={isLightboxOpen}
+                    />
+                )}
+                <div className='flex flex-col w-full z-10'>
                     <div className='text-4xl font-bold mb-[4rem]'>
-                        My Galery
+                        My Gallery
                     </div>
-                    <div className="columns-5 gap-4">
-  {gallery.map((image, index) => (
-    <div key={index} className='group relative flex items-end justify-center mb-4 hover:scale-105 transition-all duration-300 ease-in-out'>
-      <img
-        src={image.url}
-        alt={image.description || 'Image'}
-        className='w-full rounded-[28px] bg-red-300 aspect-auto shadow-lg z-10'
-      />
-      <div className="absolute bottom-0 inset-0 flex items-end justify-center w-full z-20">
-        {/* Use before pseudo-element for the background */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black from-30% to-transparent rounded-b-[28px] opacity-0 group-hover:opacity-80 transition-opacity duration-300 ease-in-out"></div>
-        <p className="relative text-white text-center px-2 line-clamp-2 mb-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out z-30">
-          {image.description || 'No description'}
-        </p>
-      </div>
-    </div>
-  ))}
-</div>
 
+                    {status === 'error' && (
+                        <p className='text-lighter-dark-moss'>
+                            {isSupabaseConfigured
+                                ? "The gallery couldn't be loaded right now. Please try again later."
+                                : "The gallery isn't connected to Supabase yet."}
+                        </p>
+                    )}
+                    {status === 'ready' && gallery.length === 0 && (
+                        <p className='text-lighter-dark-moss'>No images yet.</p>
+                    )}
 
+                    <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4">
+                        {status === 'loading' && [...Array(10)].map((_, index) => (
+                            // Placeholder tiles while the images load
+                            <div key={index} className={`w-full break-inside-avoid mb-4 rounded-[28px] bg-muted-coral opacity-30 animate-pulse ${index % 3 === 0 ? 'h-64' : index % 3 === 1 ? 'h-40' : 'h-52'}`} />
+                        ))}
+                        {gallery.map((image, index) => (
+                            <button
+                                key={image.id}
+                                className='group relative flex items-end justify-center w-full break-inside-avoid mb-4 hover:scale-105 transition-all duration-300 ease-in-out'
+                                onClick={() => openLightbox(index)}
+                                // Silent video preview on mouse hover (the caption overlay covers the video, so listen on the tile)
+                                onPointerEnter={(e) => e.pointerType === 'mouse' && e.currentTarget.querySelector('video')?.play().catch(() => {})}
+                                onPointerLeave={(e) => e.pointerType === 'mouse' && e.currentTarget.querySelector('video')?.pause()}
+                            >
+                                {image.type === 'video' ? (
+                                    <>
+                                        {/* Shows the poster, or the first frame (#t=0.1 makes iOS draw it); previews on mouse hover */}
+                                        <video
+                                            src={image.poster ? image.url : `${image.url}#t=0.1`}
+                                            poster={image.poster || undefined}
+                                            muted
+                                            loop
+                                            playsInline
+                                            preload='metadata'
+                                            aria-label={image.title || image.description || 'AI-generated video'}
+                                            className='w-full rounded-[28px] bg-muted-coral shadow-lg z-10'
+                                        />
+                                        <span className='absolute top-3 right-3 z-30 flex items-center justify-center w-9 h-9 rounded-full bg-black bg-opacity-60 text-white' aria-hidden='true'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 ml-0.5"><path d="M8 5v14l11-7z" /></svg>
+                                        </span>
+                                    </>
+                                ) : (
+                                    <img
+                                        src={image.url}
+                                        alt={image.title || image.description || 'AI-generated image'}
+                                        loading='lazy'
+                                        className='w-full rounded-[28px] bg-muted-coral aspect-auto shadow-lg z-10'
+                                    />
+                                )}
+                                <div className="absolute bottom-0 inset-0 flex items-end justify-center w-full z-20" >
+                                    {/* Use before pseudo-element for the background */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black from-30% to-transparent rounded-b-[28px] opacity-0 group-hover:opacity-80 transition-opacity duration-300 ease-in-out"></div>
+                                    <p className="relative text-white text-center px-2 line-clamp-2 mb-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out z-30">
+                                        {image.title || image.description || 'No description'}
+                                    </p>
+                                </div>
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
             </div>

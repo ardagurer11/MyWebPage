@@ -30,6 +30,8 @@ module.exports = {
     },
   },
   plugins: [
+    // Styles rendered README content on the project pages via the `prose` class
+    require('@tailwindcss/typography'),
     // plugin(function ({ addUtilities }) {
     //   addUtilities({
     //     '.scrollbar-hide': {
