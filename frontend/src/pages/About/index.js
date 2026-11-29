@@ -179,7 +179,7 @@ const About = () => {
         <main className="flex min-h-screen flex-col bg-soft-beige">
             <div className="absolute top-0 left-0 w-full h-full opacity-15">
                 <Image
-                    src={'./bg.png'}
+                    src={'/bg.png'}
                     alt=""
                     quality={100}
                     fill // Changed to fill for covering the entire area

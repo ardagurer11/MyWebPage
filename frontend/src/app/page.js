@@ -40,7 +40,7 @@ export default async function Home() {
     <main className="flex min-h-screen flex-col bg-soft-beige">
       <div className="absolute top-0 left-0 w-full h-full opacity-15 z-0">
         <Image
-          src={'./bg.png'}
+          src={'/bg.png'}
           alt=""
           quality={100}
           fill // Changed to fill for covering the entire area
@@ -62,7 +62,7 @@ export default async function Home() {
         />
         <div className="flex flex-col items-center justify-center mx-6 sm:mx-[4rem] my-[4rem]">
           <Image
-            src={'./retro-1.png'}
+            src={'/retro-1.png'}
             width={512}
             height={512}
             alt="retro"
@@ -73,7 +73,7 @@ export default async function Home() {
 
       <div className="flex flex-col items-center justify-center z-10">
         <Image
-          src={'./separator-1.png'}
+          src={'/separator-1.png'}
           width={650}
           height={50}
           alt="retro"
@@ -121,7 +121,7 @@ export default async function Home() {
 
       <div className="flex flex-col items-center justify-center my-12">
         <Image
-          src={'./separator-2.png'}
+          src={'/separator-2.png'}
           width={500}
           height={50}
           alt="retro"
