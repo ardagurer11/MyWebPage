@@ -2,6 +2,8 @@
 const plugin = require('tailwindcss/plugin')
 
 module.exports = {
+  // Apply hover: styles only on devices with a mouse, so a tap on a phone doesn't leave them stuck on
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
