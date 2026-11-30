@@ -39,7 +39,7 @@ const ProjectPage = ({ project }) => {
 
             <div className="w-full max-w-4xl mx-auto px-6 my-[8rem] z-10">
                 <Link href="/Projects" className="font-semibold text-vibrant-teal hover:underline">
-                    ← All projects
+                    All projects
                 </Link>
 
                 <h1 className="text-4xl font-bold mt-6 mb-3">{project.title}</h1>

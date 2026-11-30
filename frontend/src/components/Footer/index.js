@@ -11,8 +11,6 @@ const Footer = () => {
             <div className='w-[calc(100%-2rem)] mt-6 mb-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
                 <FooterGridSection>
                     <FooterSectionHeader name={'Social Media'} />
-                    <FooterSectionElement name={'Twitter'} />
-                    <FooterSectionElement name={'Instagram'} />
                     <FooterSectionElement name={'Github'} href={'https://github.com/ardagurer11'} />
                     <FooterSectionElement name={'LinkedIn'} href={'https://www.linkedin.com/in/arda-gurer-8a2236131'} />
                 </FooterGridSection>

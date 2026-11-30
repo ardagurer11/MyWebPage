@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { TypeAnimation } from 'react-type-animation';
 
-const IntroBox = ({ introSequence, descriptionParts }) => {
+const IntroBox = ({ introSequence, description }) => {
 
     return (
         <div className='flex justify-center items-center mx-6 sm:mx-[4rem] my-[4rem]'>
@@ -19,15 +19,10 @@ const IntroBox = ({ introSequence, descriptionParts }) => {
                     />
                 </div>
                 <div className="font-medium text-lg my-12 leading-loose text-lighter-dark-moss tracking-wider text-left lg:text-justify max-w-[41rem]">
-                    {descriptionParts.map((part, index) => 
-                        typeof part === 'object' ? 
-                            <a key={index} href={part.link} className="text-vibrant-teal after:content-['↗'] hover:underline" target="_blank" rel="noopener noreferrer">{part.text}</a> 
-                            : 
-                            <span key={index}>{part}</span>
-                    )}
+                    {description}
                 </div>
                 <Link className='px-5 py-3 bg-dark-moss hover:bg-lighter-dark-moss rounded-[28px] font-semibold text-soft-beige hover:scale-110 transition ease-in-out duration-300 shadow-lg' href='/Projects'>
-                    {"Check Out Projects >"}
+                    {"Check Out Projects"}
                 </Link>
             </div>
         </div>

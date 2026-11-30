@@ -26,15 +26,7 @@ async function getLatestProjects() {
 export default async function Home() {
   const latestProjects = await getLatestProjects();
 
-  const descriptionParts = [
-    "I'm an AI engineer and researcher based in London, building AI systems that people actually use. I hold an MSc in Artificial Intelligence with Distinction from ",
-    { text: "Queen Mary University of London", link: "https://www.qmul.ac.uk" },
-    " and a BSc in Computer Science (Machine Intelligence) from ",
-    { text: "Purdue University", link: "https://www.purdue.edu" },
-    ". For over two years at ",
-    { text: "Ford Otosan", link: "https://www.fordotosan.com.tr" },
-    ", I designed, built and owned AI and data products that teams across the company relied on, including an LLM assistant that cut vehicle diagnosis time by a third and saved $350K. I work across the full stack, from data pipelines and model training to back-end services and user-facing interfaces."
-  ];
+  const description = "I'm an AI engineer and researcher based in London, building AI systems that people actually use. I hold an MSc in Artificial Intelligence with Distinction from Queen Mary University of London and a BSc in Computer Science (Machine Intelligence) from Purdue University. For over two years at Ford Otosan, I designed, built and owned AI and data products that teams across the company relied on, including an LLM assistant that cut vehicle diagnosis time by a third and saved $350K. I work across the full stack, from data pipelines and model training to back-end services and user-facing interfaces.";
 
   return (
     <main className="flex min-h-screen flex-col bg-soft-beige">
@@ -58,7 +50,7 @@ export default async function Home() {
             'Hello, my name is Arda Gürer.',
             1000
           ]}
-          descriptionParts={descriptionParts}
+          description={description}
         />
         <div className="flex flex-col items-center justify-center mx-6 sm:mx-[4rem] my-[4rem]">
           <Image
@@ -99,7 +91,7 @@ export default async function Home() {
             combining 3D face models with video diffusion.
           </div>
           <Link className="mt-6 font-semibold text-vibrant-teal hover:underline" href="/About#research">
-            {"More about my research >"}
+            {"More about my research"}
           </Link>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center mx-6 sm:mx-[4rem] my-[4rem]">
@@ -119,14 +111,19 @@ export default async function Home() {
         </div>
       </div>
 
-      <div className="flex flex-col items-center justify-center my-12">
-        <Image
-          src={'/separator-2.png'}
-          width={500}
-          height={50}
-          alt="retro"
-          className="max-w-full h-auto"
-        />
+      {/* Sized like the first divider (650px, or the full width on small screens). That image has
+          about 5% empty space at each side and this one almost none, so this one is drawn at 90.7%
+          of that width to make the visible lines the same length. */}
+      <div className="flex justify-center my-12">
+        <div className="flex justify-center w-[650px] max-w-full">
+          <Image
+            src={'/separator-2.png'}
+            width={740}
+            height={40}
+            alt="retro"
+            className="w-[90.7%] h-auto"
+          />
+        </div>
       </div>
 
       <div className="my-6"></div>

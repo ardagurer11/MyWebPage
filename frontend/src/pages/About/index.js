@@ -146,9 +146,9 @@ const awards = [
 
 const linkClasses = 'text-vibrant-teal hover:underline';
 
-const Section = ({ id, title, className = 'mt-[6rem]', children }) => (
+const Section = ({ id, title, className = 'mt-[3rem]', children }) => (
     <div id={id} className={`flex flex-col scroll-mt-28 ${className}`}>
-        <div className='text-2xl font-bold mb-[2rem]'>{title}</div>
+        <div className='text-2xl font-bold mb-4'>{title}</div>
         {children}
     </div>
 );
@@ -228,12 +228,12 @@ const About = () => {
                             <SidebarIntroElement name={'Nationality'} value={'Turkish'} />
                             <SidebarIntroElement name={'Location'} value={'London, UK'} />
                             <SidebarIntroElement name={'Email'} value={<a className={linkClasses} href='mailto:ardagurerr97@gmail.com'>ardagurerr97@gmail.com</a>} />
-                            <SidebarIntroElement name={'LinkedIn'} value={<a className={linkClasses} href='https://www.linkedin.com/in/arda-gurer-8a2236131' target='_blank' rel='noopener noreferrer'>arda-gurer ↗</a>} />
-                            <SidebarIntroElement name={'GitHub'} value={<a className={linkClasses} href='https://github.com/ardagurer11' target='_blank' rel='noopener noreferrer'>ardagurer11 ↗</a>} />
+                            <SidebarIntroElement name={'LinkedIn'} value={<a className={linkClasses} href='https://www.linkedin.com/in/arda-gurer-8a2236131' target='_blank' rel='noopener noreferrer'>arda-gurer</a>} />
+                            <SidebarIntroElement name={'GitHub'} value={<a className={linkClasses} href='https://github.com/ardagurer11' target='_blank' rel='noopener noreferrer'>ardagurer11</a>} />
                             <SidebarIntroElement name={'Sex'} value={'Male'} />
                         </SidebarIntroBox>
                         <SidebarContentBox>
-                            <div className='font-bold text-2xl mb-[2rem]'>
+                            <div className='font-bold text-2xl mb-2'>
                                 Skills
                             </div>
                             {skills.map(({ group, items }) => (
@@ -246,7 +246,7 @@ const About = () => {
                             ))}
                         </SidebarContentBox>
                         <SidebarContentBox>
-                            <div className='font-bold text-2xl mb-[2rem]'>
+                            <div className='font-bold text-2xl mb-2'>
                                 Languages
                             </div>
                             <SidebarIntroElement name={'English'} value={'Fluent'} />
@@ -254,7 +254,7 @@ const About = () => {
                             <SidebarIntroElement name={'French'} value={'Intermediate'} />
                         </SidebarContentBox>
                         <SidebarContentBox>
-                            <div className='font-bold text-2xl mb-[2rem]'>
+                            <div className='font-bold text-2xl mb-2'>
                                 Awards
                             </div>
                             <ul className='list-disc pl-5 space-y-2'>

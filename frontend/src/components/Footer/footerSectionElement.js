@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 
-// whitespace-nowrap keeps the ↗ attached to the link text instead of wrapping onto its own line
-const linkClasses = `whitespace-nowrap after:content-['_↗'] hover:text-vibrant-teal`;
+const linkClasses = 'hover:text-vibrant-teal';
 
 const FooterSectionElement = ({ name, href = '/' }) => {
     if (/^(https?:|mailto:)/.test(href)) {

@@ -55,7 +55,7 @@ const Projects = ({ projects, error, profileUrl }) => {
                         />
                     ))}
                 </div>
-                <a className='inline-block mt-8 font-semibold text-vibrant-teal hover:underline after:content-["_↗"]' href={profileUrl} target='_blank' rel='noopener noreferrer'>
+                <a className='inline-block mt-8 font-semibold text-vibrant-teal hover:underline' href={profileUrl} target='_blank' rel='noopener noreferrer'>
                     See everything on GitHub
                 </a>
             </div>
