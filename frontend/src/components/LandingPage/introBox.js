@@ -18,7 +18,7 @@ const IntroBox = ({ introSequence, description }) => {
                         repeat={0}
                     />
                 </div>
-                <div className="font-medium text-lg my-12 leading-loose text-lighter-dark-moss tracking-wider text-left lg:text-justify max-w-[41rem]">
+                <div className="font-medium text-lg my-12 leading-loose text-lighter-dark-moss tracking-normal sm:tracking-wider text-justify hyphens-auto max-w-[41rem]">
                     {description}
                 </div>
                 <Link className='px-5 py-3 bg-dark-moss hover:bg-lighter-dark-moss rounded-[28px] font-semibold text-soft-beige hover:scale-110 transition ease-in-out duration-300 shadow-lg' href='/Projects'>

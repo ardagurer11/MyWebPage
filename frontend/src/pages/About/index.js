@@ -65,6 +65,8 @@ const research = [
         name: 'Real-time portrait video generation',
         dates: 'MSc research · Queen Mary University of London',
         summary: 'Generating photorealistic video of a person from a single photo, in real time, while keeping their identity consistent. The work combines 3D face models with large video diffusion models.',
+        // Keep this generic (no venue, title or results) while the paper is under anonymous review
+        note: <>This work is currently under peer review, so I can&apos;t share more detail publicly yet. Please <a className='text-vibrant-teal hover:underline' href='mailto:ardagurerr97@gmail.com'>get in touch</a> if you&apos;d like to know more.</>,
     },
 ];
 
@@ -153,7 +155,7 @@ const Section = ({ id, title, className = 'mt-[3rem]', children }) => (
     </div>
 );
 
-const Entry = ({ name, href, place, title, dates, summary, details = [] }) => (
+const Entry = ({ name, href, place, title, dates, summary, note, details = [] }) => (
     <div className='mb-[2rem]'>
         <div className='text-lg mb-[0.5rem]'>
             {href
@@ -164,6 +166,7 @@ const Entry = ({ name, href, place, title, dates, summary, details = [] }) => (
         </div>
         {dates && <div className='text-sm opacity-50'>{dates}</div>}
         {summary && <p className='text-sm opacity-75 mt-2'>{summary}</p>}
+        {note && <p className='text-sm italic opacity-75 mt-2'>{note}</p>}
         {details.length > 0 && (
             <ul className='list-disc pl-5 mt-2 space-y-1 text-sm opacity-75'>
                 {details.map((detail) => typeof detail === 'string'

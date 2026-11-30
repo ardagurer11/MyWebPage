@@ -86,9 +86,14 @@ export default async function Home() {
           <div className="text-lg font-semibold text-lighter-dark-moss mb-6">
             MSc research · Queen Mary University of London
           </div>
-          <div className="font-medium text-lg leading-loose text-lighter-dark-moss tracking-wider max-w-[41rem]">
+          <div className="font-medium text-lg leading-loose text-lighter-dark-moss tracking-normal sm:tracking-wider text-justify hyphens-auto max-w-[41rem]">
             My research focuses on real-time, identity-preserving portrait video generation from a single photo,
             combining 3D face models with video diffusion.
+          </div>
+          {/* Keep this generic (no venue, title or results) while the paper is under anonymous review */}
+          <div className="mt-4 italic text-lighter-dark-moss tracking-wide text-justify hyphens-auto max-w-[41rem]">
+            This work is currently under peer review, so I can&apos;t share more detail publicly yet.
+            Please <a className="text-vibrant-teal hover:underline" href="mailto:ardagurerr97@gmail.com">get in touch</a> if you&apos;d like to know more.
           </div>
           <Link className="mt-6 font-semibold text-vibrant-teal hover:underline" href="/About#research">
             {"More about my research"}
