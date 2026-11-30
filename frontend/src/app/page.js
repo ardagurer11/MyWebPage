@@ -2,6 +2,7 @@
 // Interactive pieces (Header, IntroBox) mark themselves "use client".
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PageBackground from "@/components/PageBackground";
 import Carousel from "@/components/LandingPage/carousel";
 import IntroBox from "@/components/LandingPage/introBox";
 import ActionBox from "@/components/LandingPage/actionBox";
@@ -29,16 +30,8 @@ export default async function Home() {
   const description = "I'm an AI engineer and researcher based in London, building AI systems that people actually use. I hold an MSc in Artificial Intelligence with Distinction from Queen Mary University of London and a BSc in Computer Science (Machine Intelligence) from Purdue University. For over two years at Ford Otosan, I designed, built and owned AI and data products that teams across the company relied on, including an LLM assistant that cut vehicle diagnosis time by a third and saved $350K. I work across the full stack, from data pipelines and model training to back-end services and user-facing interfaces.";
 
   return (
-    <main className="flex min-h-screen flex-col bg-soft-beige">
-      <div className="absolute top-0 left-0 w-full h-full opacity-15 z-0">
-        <Image
-          src={'/bg.png'}
-          alt=""
-          quality={100}
-          fill // Changed to fill for covering the entire area
-
-        />
-      </div>
+    <main className="isolate flex min-h-screen flex-col bg-soft-beige">
+      <PageBackground />
       <Header />
       <div className="m-[3rem]" />
       <TwoGrid>

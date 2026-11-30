@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
-import Image from 'next/image';
+import PageBackground from '@/components/PageBackground';
 import '../../app/globals.css'
 import Footer from '@/components/Footer';
 import Lightbox from '@/components/AI_Gallery/lightBox';
@@ -104,16 +104,8 @@ const AI_Gallery = () => {
     );
 
     return (
-        <main className="flex min-h-screen flex-col bg-soft-beige">
-            <div className="absolute top-0 left-0 w-full h-full opacity-15">
-                <Image
-                    src={'/bg.png'}
-                    alt=""
-                    quality={100}
-                    fill // Changed to fill for covering the entire area
-
-                />
-            </div>
+        <main className="isolate flex min-h-screen flex-col bg-soft-beige">
+            <PageBackground />
             <Header />
             <div className='flex mx-6 md:mx-[4rem] xl:mx-[8rem] my-[8rem]'>
                 {isLightboxOpen && (

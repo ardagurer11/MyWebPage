@@ -1,6 +1,6 @@
 import React from 'react';
 import Header from '@/components/Header';
-import Image from 'next/image';
+import PageBackground from '@/components/PageBackground';
 
 import "../../app/globals.css";
 import TwoGrid from '@/components/LandingPage/twoGrid';
@@ -21,15 +21,8 @@ export async function getStaticProps() {
 
 const Projects = ({ projects, error, profileUrl }) => {
     return (
-        <main className="flex min-h-screen flex-col bg-soft-beige">
-            <div className="absolute top-0 left-0 w-full h-full opacity-15 z-0">
-                <Image
-                    src={'/bg.png'}
-                    quality={100}
-                    fill // Changed to fill for covering the entire area
-
-                />
-            </div>
+        <main className="isolate flex min-h-screen flex-col bg-soft-beige">
+            <PageBackground />
             <Header />
 
             {/* Narrower margins at xl, where two cards per row start, so both card buttons fit on one line */}

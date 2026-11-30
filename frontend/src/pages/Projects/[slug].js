@@ -1,7 +1,7 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import PageBackground from '@/components/PageBackground';
 import Footer from '@/components/Footer';
 import { getGithubRepos, getGithubProject } from '@/lib/github';
 
@@ -26,15 +26,8 @@ const buttonClasses = 'px-5 py-3 bg-dark-moss hover:bg-lighter-dark-moss rounded
 
 const ProjectPage = ({ project }) => {
     return (
-        <main className="flex min-h-screen flex-col bg-soft-beige">
-            <div className="absolute top-0 left-0 w-full h-full opacity-15 z-0">
-                <Image
-                    src={'/bg.png'}
-                    alt=""
-                    quality={100}
-                    fill
-                />
-            </div>
+        <main className="isolate flex min-h-screen flex-col bg-soft-beige">
+            <PageBackground />
             <Header />
 
             <div className="w-full max-w-4xl mx-auto px-6 my-[8rem] z-10">
