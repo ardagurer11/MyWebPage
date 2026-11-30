@@ -156,7 +156,7 @@ const Section = ({ id, title, className = 'mt-[3rem]', children }) => (
 );
 
 const Entry = ({ name, href, place, title, dates, summary, note, details = [] }) => (
-    <div className='mb-[2rem]'>
+    <div className='mb-[2rem] last:mb-0'>
         <div className='text-lg mb-[0.5rem]'>
             {href
                 ? <Link href={href} className='font-bold hover:text-vibrant-teal'>{name}</Link>
@@ -240,7 +240,7 @@ const About = () => {
                                 Skills
                             </div>
                             {skills.map(({ group, items }) => (
-                                <div key={group} className='pb-4'>
+                                <div key={group} className='pb-4 last:pb-0'>
                                     <div className='font-semibold mb-2'>{group}</div>
                                     <div className='flex flex-wrap gap-2'>
                                         {items.map((item) => <SidebarTag key={item} name={item} />)}
